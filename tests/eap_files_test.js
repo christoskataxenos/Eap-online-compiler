@@ -44,6 +44,7 @@ function loadEapCode(filePath) {
 async function testAllEapFiles() {
     const testDir = __dirname;
     const files = fs.readdirSync(testDir).filter(f => f.endsWith('.eap'));
+    assert(files.length >= 66, `Expected at least 66 curriculum .eap files, found ${files.length}. Check your checkout.`);
     console.log(`Testing ${files.length} .eap files from EAP curriculum...`);
 
     let passed = 0;

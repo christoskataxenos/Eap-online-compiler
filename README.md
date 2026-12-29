@@ -9,10 +9,31 @@
 [![Tests](https://img.shields.io/badge/tests-ΠΛΗ10%20%2B%20ΠΛΗ11-brightgreen.svg)](#έλεγχοι)
 
 <p align="center">
-  <a href="https://eap-online-compiler.vercel.app/"><strong>Δοκίμασέ το live</strong></a>
+  <a href="https://christoskataxenos.com/Eap-online-compiler/index.html?theme=light"><strong>Δοκίμασέ το live</strong></a>
 </p>
 
 ---
+
+[Αναφορά προβλήματος](https://github.com/christoskataxenos/Eap-online-compiler/issues/new/choose) · [Συνεισφορά / Contributing](CONTRIBUTING.md) · [English](#english)
+
+## Πρώτη δοκιμή
+
+Στον συντάκτη ΠΛΗ10, άνοιξε μια νέα εργασία και εκτέλεσε το παράδειγμα. Το τερματικό πρέπει να εμφανίσει `Hello World`.
+
+```text
+ΑΛΓΟΡΙΘΜΟΣ Hello
+ΑΡΧΗ
+    ΤΥΠΩΣΕ("Hello World")
+ΤΕΛΟΣ
+```
+
+Για την ΠΛΗ11, ξεκίνα με ένα έτοιμο παράδειγμα από τον [οδηγό διαγραμμάτων](PLI11_GUIDE.md). Πριν δοκιμάσεις αλλαγές σε δική σου εργασία, κράτησε αντίγραφο. Τα δημόσια issues είναι ορατά σε όλους. Μην ανεβάζεις λύσεις εργασιών ή συνδέσμους που περιέχουν τον κώδικά σου.
+
+## English
+
+EAP Online Compiler is a browser-based workspace for the Hellenic Open University's PLH10 and PLH11 courses. It gives students a cross-platform alternative to `plh10.exe` (step execution, memory inspector, trace tables, `.eap` support) alongside PLH11 tools that turn Chapter 4 pseudocode into DDP/DFD diagrams, check EAP rules, and build UML/EAP Class Diagrams with OO-pseudocode export.
+
+[Try it online](https://christoskataxenos.com/Eap-online-compiler/index.html?theme=light) or [run the tests and contribute](CONTRIBUTING.md).
 
 ## Τι είναι;
 
@@ -104,7 +125,7 @@ END_PROCEDURE;
 
 ## Live demo
 
-**[Άνοιξε τον EAP Online Compiler](https://eap-online-compiler.vercel.app/)**
+**[Άνοιξε τον EAP Online Compiler](https://christoskataxenos.com/Eap-online-compiler/index.html?theme=light)**
 
 ## Εγκατάσταση και χρήση
 
@@ -192,10 +213,6 @@ npm test
 2. Δημιούργησε ένα feature branch.
 3. Τρέξε `npm test`.
 4. Άνοιξε Pull Request με σύντομη περιγραφή της αλλαγής.
-
-## English summary
-
-EAP Online Compiler is a browser-based workspace for the Hellenic Open University's PLH10 and PLH11 courses. It gives students a cross-platform alternative to `plh10.exe` (step execution, memory inspector, trace tables, `.eap` support) alongside PLH11 tools that turn Chapter 4 pseudocode into DDP/DFD diagrams, check EAP rules, and build UML/EAP Class Diagrams with OO-pseudocode export.
 
 ## Άδεια χρήσης
 
