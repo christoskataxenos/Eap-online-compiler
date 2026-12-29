@@ -2,36 +2,54 @@
 
 Εργαλεία στον browser για την Ψευδογλώσσα της ΠΛΗ10 και τα διαγράμματα/ψευδοκώδικα της ΠΛΗ11 του Ελληνικού Ανοικτού Πανεπιστημίου.
 
-> **Γιατί το να γράψεις μια άσκηση ΠΛΗ10 ή ΠΛΗ11 δεν θα έπρεπε να απαιτεί να παλέψεις με το `plh10.exe` ή να ζωγραφίζεις διαγράμματα στο χέρι.**
+> **Από φοιτητές για φοιτητές.** Ανεξάρτητο εργαλείο εξάσκησης για την ΠΛΗ10 και την ΠΛΗ11. Οι διαγνωστικοί έλεγχοι αφορούν τη διάλεκτο της εφαρμογής. Για την παράδοση μιας εργασίας ακολουθήστε την εκφώνηση και τις οδηγίες του διδάσκοντα.
+
+[Σύνταξη ΠΛΗ10](LANGUAGE_SPEC.md) · [ΠΛΗ11](PLI11_GUIDE.md) · [Αρχιτεκτονική](ARCHITECTURE.md) · [Πλάνο](ROADMAP.md) · [Αλλαγές](CHANGELOG.md) · [Συντήρηση](MAINTAINERS.md)
 
 [![Άδεια: MIT](https://img.shields.io/badge/License-MIT-purple.svg)](https://opensource.org/licenses/MIT)
 [![Vanilla JS](https://img.shields.io/badge/Tech-Vanilla%20JS-F7DF1E.svg?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Tests](https://img.shields.io/badge/tests-ΠΛΗ10%20%2B%20ΠΛΗ11-brightgreen.svg)](#έλεγχοι)
 
 <p align="center">
-  <a href="https://eap-online-compiler.vercel.app/"><strong>Δοκίμασέ το live</strong></a>
+  <a href="https://christoskataxenos.com/Eap-online-compiler/index.html?theme=light"><strong>Δοκίμασέ το live</strong></a>
 </p>
 
 ---
+
+[Αναφορά προβλήματος](https://github.com/christoskataxenos/Eap-online-compiler/issues/new/choose) · [Συνεισφορά / Contributing](CONTRIBUTING.md) · [English](#english)
+
+## Πρώτη δοκιμή
+
+Στον συντάκτη ΠΛΗ10, άνοιξε μια νέα εργασία και εκτέλεσε το παράδειγμα. Το τερματικό πρέπει να εμφανίσει `Hello World`.
+
+```text
+ΑΛΓΟΡΙΘΜΟΣ Hello
+ΑΡΧΗ
+    ΤΥΠΩΣΕ("Hello World")
+ΤΕΛΟΣ
+```
+
+Για την ΠΛΗ11, ξεκίνα με ένα έτοιμο παράδειγμα από τον [οδηγό διαγραμμάτων](PLI11_GUIDE.md). Πριν δοκιμάσεις αλλαγές σε δική σου εργασία, κράτησε αντίγραφο. Τα δημόσια issues είναι ορατά σε όλους. Μην ανεβάζεις λύσεις εργασιών ή συνδέσμους που περιέχουν τον κώδικά σου.
+
+## English
+
+An independent student project. An earlier student built `plh10.exe`. After running into conflicts with my C setup, I wrote a browser interpreter so students could switch between pseudocode and C without reconfiguring their machines. [Language guide](LANGUAGE_SPEC.md) · [Contributor guide](CONTRIBUTING.md) · [Maintenance and handover](MAINTAINERS.md)
+
+EAP Online Compiler is a browser-based workspace for the Hellenic Open University's PLH10 and PLH11 courses. It gives students a cross-platform alternative to `plh10.exe` (step execution, memory inspector, trace tables, `.eap` support) alongside PLH11 tools that turn Chapter 4 pseudocode into DDP/DFD diagrams, check EAP rules, and build UML/EAP Class Diagrams with OO-pseudocode export.
+
+[Try it online](https://christoskataxenos.com/Eap-online-compiler/index.html?theme=light) or [run the tests and contribute](CONTRIBUTING.md).
 
 ## Τι είναι;
 
 Το EAP Online Compiler συγκεντρώνει σε ένα μέρος τον interpreter και debugger της ΠΛΗ10 μαζί με μεταγλωττιστές και σχεδιαστές διαγραμμάτων για την ΠΛΗ11. Τρέχει εξ ολοκλήρου στον browser, χωρίς εγκατάσταση, backend ή εξάρτηση από λειτουργικό σύστημα.
 
-Με απλά λόγια για την ΠΛΗ10: ανοίγεις τη σελίδα, γράφεις κώδικα, πατάς εκτέλεση και βλέπεις τι πραγματικά κάνει αυτό το έκτρωμα ψευδοκώδικα. Για την ΠΛΗ11, γράφεις τον ψευδοκώδικα που έμαθες στο Κεφ. 4 ή  δημιουργείς διαγράμματα κλάσεων και παίρνεις έτοιμα ΔΔΠ, ΔΡΔ και Κλάσεις για τις γραπτές εργασίες.
+## Πώς ξεκίνησε
 
-## Γιατί δημιουργήθηκε;
+Στην ΠΛΗ10 ήθελα να δοκιμάσω έναν αλγόριθμο και μετά να συνεχίσω την άσκησή μου σε C. Αντί γι’ αυτό, έψαχνα τι είχε αλλάξει στο PATH και γιατί το VS Code δεν έβρισκε πια τον GCC.
 
-Το επίσημο εργαλείο της ΠΛΗ10 είναι ένα legacy Windows executable. Αυτό σημαίνει:
+Χρόνια πριν, ένας άλλος φοιτητής είχε φτιάξει το `plh10.exe` για να μπορούμε να τρέχουμε Ψευδογλώσσα. Όταν έφτασε στα χέρια μου, δυσκολεύτηκα να το συνδυάσω με τα εργαλεία που ήδη χρησιμοποιούσα. Κράτησα την ιδέα του συμφοιτητή μας και έγραψα έναν διερμηνευτή που ανοίγει στον browser. [Η ιστορία του πρώτου interpreter](https://christoskataxenos.com/blog/human-vs-compiler).
 
-- περιορισμός σε Windows,
-- εγκατάσταση και ρυθμίσεις PATH,
-- προβλήματα σε σύγχρονα περιβάλλοντα ανάπτυξης,
-- φτωχό error reporting,
-- απουσία visual debugging,
-- και πιθανότητα να χαλάσει το περιβάλλον GCC/MinGW ενώ προσπαθείς απλώς να κάνεις την εργασία σου.
-
-Αντίστοιχα, στην ΠΛΗ11 η σχεδίαση ΔΔΠ, ΔΡΔ και Διαγραμμάτων Κλάσεων σε Word ή Visio παίρνει δυσανάλογα πολύ χρόνο και τα λάθη στους κανόνες (όπως επαναδήλωση παραμέτρων `IN/OUT` ή λάθος ροές) φαίνονται μόνο αφού χάσεις μονάδες. Η λύση είναι εργαλεία στον browser που ανοίγουν ακόμη και απευθείας από το filesystem.
+Στην ΠΛΗ11 προστέθηκαν τα διαγράμματα. Σήμερα μια καλή συνεισφορά μπορεί να είναι ακόμη και πέντε γραμμές ψευδοκώδικα που δείχνουν πού ο διερμηνευτής δίνει λάθος αποτέλεσμα. Το παράδειγμα γίνεται δοκιμή ώστε ο επόμενος φοιτητής να μπορεί να αλλάξει τον κώδικα και να ελέγξει τι εξακολουθεί να δουλεύει.
 
 ## Τι περιλαμβάνει
 
@@ -104,7 +122,7 @@ END_PROCEDURE;
 
 ## Live demo
 
-**[Άνοιξε τον EAP Online Compiler](https://eap-online-compiler.vercel.app/)**
+**[Άνοιξε τον EAP Online Compiler](https://christoskataxenos.com/Eap-online-compiler/index.html?theme=light)**
 
 ## Εγκατάσταση και χρήση
 
@@ -192,10 +210,6 @@ npm test
 2. Δημιούργησε ένα feature branch.
 3. Τρέξε `npm test`.
 4. Άνοιξε Pull Request με σύντομη περιγραφή της αλλαγής.
-
-## English summary
-
-EAP Online Compiler is a browser-based workspace for the Hellenic Open University's PLH10 and PLH11 courses. It gives students a cross-platform alternative to `plh10.exe` (step execution, memory inspector, trace tables, `.eap` support) alongside PLH11 tools that turn Chapter 4 pseudocode into DDP/DFD diagrams, check EAP rules, and build UML/EAP Class Diagrams with OO-pseudocode export.
 
 ## Άδεια χρήσης
 
