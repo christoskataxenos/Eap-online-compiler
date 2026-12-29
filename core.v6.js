@@ -20,7 +20,7 @@ const TokenType = {
     CARET: 'CARET', PERCENT: 'PERCENT', 
     NUMBER: 'NUMBER', STRING: 'STRING', IDENTIFIER: 'IDENTIFIER', 
     BOOLEAN_LITERAL: 'BOOLEAN_LITERAL', EOF: 'EOF',
-    SELECT: 'SELECT', CASE: 'CASE', END_SELECT: 'END_SELECT',
+    SELECT: 'SELECT', DEFAULT_CASE: 'DEFAULT_CASE', CASE: 'CASE', END_SELECT: 'END_SELECT',
     RECORD: 'RECORD', END_RECORD: 'END_RECORD',
     END_IF: 'END_IF', END_FOR: 'END_FOR', END_WHILE: 'END_WHILE', 
     END_PROCEDURE: 'END_PROCEDURE', END_FUNCTION: 'END_FUNCTION' 
@@ -81,6 +81,7 @@ const OPERATORS = {
 };
 
 const COMPOUND_KEYWORDS = {
+    'ΕΠΙΛΟΓΗ-ΤΕΛΟΣ': TokenType.END_SELECT,
     'ΕΑΝ-ΤΕΛΟΣ': TokenType.END_IF, 
     'ΕΠΙΛΕΞΕ-ΤΕΛΟΣ': TokenType.END_SELECT,
     'ΤΕΛΟΣ-ΕΠΙΛΟΓΩΝ': TokenType.END_SELECT,
@@ -175,6 +176,15 @@ function tokenize(code) {
             continue;
         }
         
+        const fallback = /[Εε]/.test(char) && code.slice(current).match(/^ΕΞ[ \t]*['’΄][ \t]*ΟΡΙΣΜΟΥ(?![\p{L}\p{N}_])/iu);
+        if (fallback) {
+            const value = fallback[0];
+            tokens.push({ type: TokenType.DEFAULT_CASE, value, line, column });
+            current += value.length;
+            column += value.length;
+            continue;
+        }
+
         // Check for compound keywords first
         let foundCompound = false;
         for (let [kw, type] of Object.entries(COMPOUND_KEYWORDS)) {
@@ -634,7 +644,7 @@ class Parser {
             if (token.type === TokenType.END || token.type === TokenType.ELSE || 
                 token.type === TokenType.UNTIL || token.type === TokenType.END_IF || 
                 token.type === TokenType.END_FOR || token.type === TokenType.END_WHILE ||
-                token.type === TokenType.CASE || token.type === TokenType.END_SELECT ||
+                token.type === TokenType.DEFAULT_CASE || token.type === TokenType.CASE || token.type === TokenType.END_SELECT ||
                 token.type === TokenType.END_PROCEDURE || token.type === TokenType.END_FUNCTION) {
                 break;
             }
@@ -823,6 +833,19 @@ class Parser {
         return { type: 'PrintStatement', expressions }; 
     }
     
+    // The textbook repeats the selector in a case, e.g. (N = 1).
+    // Only unwrap comparisons of that same variable, preserving ordinary value cases.
+    selectMatcher(selector, expression) {
+        const subject = selector.type === 'Grouping' ? selector.expression : selector;
+        const test = expression.type === 'Grouping' ? expression.expression : expression;
+        if (subject.type === 'Identifier' && test.type === 'BinaryExpression' &&
+            test.left.type === 'Identifier' && toHomoglyphKey(subject.name) === toHomoglyphKey(test.left.name) &&
+            ['=', '<>', '<', '<=', '>', '>='].includes(test.operator)) {
+            return { kind: 'rel', op: test.operator, expr: test.right };
+        }
+        return { kind: 'exact', expr: expression };
+    }
+
     parseSelectStatement() {
         const selector = this.parseExpression();
         this.match(TokenType.OF); // optional OF / ΑΠΟ
@@ -834,7 +857,7 @@ class Parser {
         let elseBody = null;
 
         while (!this.check(TokenType.END_SELECT) && !this.isAtEnd()) {
-            if (this.match(TokenType.ELSE)) {
+            if (this.match(TokenType.DEFAULT_CASE, TokenType.ELSE)) {
                 this.match(TokenType.COLON);
                 elseBody = this.parseBlock();
                 break;
@@ -860,7 +883,7 @@ class Parser {
                         const second = this.parseExpression();
                         matchers.push({ kind: 'range', from: first, to: second });
                     } else {
-                        matchers.push({ kind: 'exact', expr: first });
+                        matchers.push(this.selectMatcher(selector, first));
                     }
                 }
             } while (this.match(TokenType.COMMA));

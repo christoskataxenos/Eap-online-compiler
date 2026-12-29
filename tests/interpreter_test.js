@@ -247,6 +247,31 @@ async function testBreakpointsAndCallStackRef() {
     console.log("testBreakpointsAndCallStackRef passed");
 }
 
+async function testTextbookSelect() {
+    const code = `ΑΛΓΟΡΙΘΜΟΣ Counts
+ΔΕΔΟΜΕΝΑ N, FALSE_POS : INTEGER;
+ΑΡΧΗ
+    FALSE_POS := 0;
+    ΓΙΑ N := 0 ΕΩΣ 2 ΕΠΑΝΑΛΑΒΕ
+        ΕΠΙΛΕΞΕ (N) ΑΠΟ
+            ΠΕΡΙΠΤΩΣΗ (N = 1)
+                ΤΥΠΩΣΕ("A");
+            ΠΕΡΙΠΤΩΣΗ (N = 2)
+                ΤΥΠΩΣΕ("B");
+            ΕΞ'ΟΡΙΣΜΟΥ
+                FALSE_POS := FALSE_POS + 1
+        ΕΠΙΛΟΓΗ-ΤΕΛΟΣ
+    ΓΙΑ-ΤΕΛΟΣ;
+    ΤΥΠΩΣΕ(FALSE_POS)
+ΤΕΛΟΣ`;
+    for (const fallback of ["ΕΞ'ΟΡΙΣΜΟΥ", "ΕΞ’ ΟΡΙΣΜΟΥ", "ΕΞ΄ΟΡΙΣΜΟΥ"]) {
+        const result = await runCode(code.replace("ΕΞ'ΟΡΙΣΜΟΥ", fallback));
+        assert.strictEqual(result.output.trim(), 'A B 1');
+    }
+    assert.strictEqual(tokenize('FALSE_POS')[0].type, 'IDENTIFIER');
+    assert.strictEqual(tokenize('FALSE')[0].type, 'BOOLEAN_LITERAL');
+}
+
 async function testSelectRecordsAndMathBuiltins() {
     // 1. ΕΠΙΛΕΞΕ ... ΠΕΡΙΠΤΩΣΗ (exact, range, relational, ΑΛΛΙΩΣ)
     const selectCode = `ΑΛΓΟΡΙΘΜΟΣ TestSelect
@@ -360,6 +385,7 @@ async function testDocxExporterArchive() {
         await testGreekErrorsAndBeginnerHints();
         await testTypedReadAndGreekBooleans();
         await testBreakpointsAndCallStackRef();
+        await testTextbookSelect();
         await testSelectRecordsAndMathBuiltins();
         await testDocxExporterArchive();
         console.log("All tests passed!");
