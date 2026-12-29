@@ -2,7 +2,7 @@
 // EAP Online Compiler — Offline PWA Service Worker (Cache-First with Network Update)
 // -----------------------------------------------------------------------------
 
-const CACHE_NAME = 'eap-compiler-offline-v2';
+const CACHE_NAME = 'eap-compiler-offline-v1.1.0';
 
 const PRECACHE_URLS = [
   './',
@@ -54,7 +54,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k.startsWith('eap-compiler-offline-') && k !== CACHE_NAME).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });

@@ -1,6 +1,6 @@
 {
   "name": "eap-online-compiler",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Web-based interpreter and playground for the Hellenic Open University (EAP) pseudocode language",
   "main": "core.v6.js",
   "scripts": {
