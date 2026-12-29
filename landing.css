@@ -188,7 +188,7 @@ body {
 }
 
 /* --------------------------------------------------------------------------
- * Hero — typographic scale: eyebrow -> h1 -> lead -> actions
+ * Hero — typographic scale: version -> h1 -> lead -> actions
  * ------------------------------------------------------------------------ */
 .hero {
     display: grid;
@@ -202,11 +202,18 @@ body {
     max-width: 650px;
 }
 
-.eyebrow {
+.version-notes {
+    margin-bottom: 1rem;
+}
+
+.version-notes summary {
+    cursor: pointer;
+    width: fit-content;
+    flex-wrap: wrap;
+    min-height: 2rem;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    margin: 0 0 1rem;
     color: var(--accent);
     font-family: var(--font-mono);
     font-size: 0.8rem;
@@ -215,8 +222,22 @@ body {
     text-transform: uppercase;
 }
 
-.eyebrow::before {
-    width: 2rem;
+.version-notes summary span:last-child {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.version-notes ul {
+    padding-inline-start: 1.25rem;
+    margin: 0.6rem 0 0;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.version-notes summary::before {
+    width: 1rem;
     height: 2px;
     background: currentColor;
     content: "";
@@ -232,7 +253,7 @@ body {
     text-transform: none;
 }
 
-.hero-copy > p:not(.eyebrow) {
+.hero-copy > p {
     max-width: 58ch;
     margin: 0 0 1.8rem;
     color: var(--text-secondary);
