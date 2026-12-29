@@ -1541,6 +1541,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   compileButton.addEventListener('click', () => {
     runCompile({ manualToast: true, switchToErrorsIfFailed: false });
+    if (currentCompiled.validation.errorCount === 0) {
+      window.dispatchEvent(new CustomEvent('ck-action', { detail: 'eap_classes_compiled' }));
+    }
   });
 
   // Autosave draft & Multi-File Workspace Manager («Οι Εργασίες μου»)

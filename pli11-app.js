@@ -253,6 +253,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // ---------------------------------------------------------------------------
   // TABS LOGIC
   // ---------------------------------------------------------------------------
+  for (const kind of ['ddp', 'dfd']) {
+    document.querySelector('[data-tab="tab-' + kind + '"]')?.addEventListener('click', () => {
+      window.dispatchEvent(new CustomEvent('ck-action', { detail: 'eap_' + kind + '_view' }));
+    });
+  }
+
   const tabs = Common.wireTabs((tabId) => {
     if (copyMermaidBtn) copyMermaidBtn.hidden = tabId !== 'tab-mermaid';
     if (tabId === 'tab-ddp') requestAnimationFrame(() => ddpPanZoom.fit(false));
@@ -1758,6 +1764,9 @@ document.addEventListener('DOMContentLoaded', () => {
     stopAutoTrace();
     resetTraceState();
     runCompile({ manualToast: true, switchToErrorsIfFailed: false });
+    if (currentCompiled.validation.summary.errorCount === 0) {
+      window.dispatchEvent(new CustomEvent('ck-action', { detail: 'eap_diagrams_compiled' }));
+    }
   });
 
   // Autosave draft & Multi-File Workspace Manager («Οι Εργασίες μου»)

@@ -290,7 +290,8 @@ document.addEventListener('DOMContentLoaded', () => {
         updateBatchCountPill();
         if (batchInputDrawer) batchInputDrawer.hidden = false;
         if (toggleBatchInputBtn) toggleBatchInputBtn.classList.add('active');
-        showToast(`Φορτώθηκε: ${label} (με έτοιμα δεδομένα εισόδου!)`);
+        window.dispatchEvent(new CustomEvent('ck-action', { detail: 'eap_import' }));
+      showToast(`Φορτώθηκε: ${label} (με έτοιμα δεδομένα εισόδου!)`);
       } else {
         if (batchInputBox) {
           batchInputBox.value = '';
@@ -1512,6 +1513,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     printToTerminal('Εκκίνηση εκτέλεσης (Running)...', 'info', true);
     setControlStates(true, startInDebugMode);
+    if (startInDebugMode) window.dispatchEvent(new CustomEvent('ck-action', { detail: 'eap_debug' }));
 
     const speed = parseInt(speedSelect.value, 10);
     stepCounter = 0;
@@ -1600,6 +1602,7 @@ document.addEventListener('DOMContentLoaded', () => {
         printToTerminal(`Σφάλμα: ${result.error}`, 'error', true);
         highlightErrorLine(result.error);
       } else {
+        window.dispatchEvent(new CustomEvent('ck-action', { detail: 'eap_run' }));
         printToTerminal('\nΗ εκτέλεση ολοκληρώθηκε επιτυχώς.', 'success', true);
       }
 
